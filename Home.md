@@ -2,7 +2,7 @@ Welcome to the stratux_ahrs wiki!
 
 Here, the correct operation of the app will be explained, as well as details on how to contribute and customize the app for specific uses.
 
-# How to Tell Information is Valid
+## How to Tell Information is Valid
 ![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/invalid.png "AHRS Invalid")
 
 The above image shows what the display looks like when it suspects that data is not valid. This can be caused by a few things:
