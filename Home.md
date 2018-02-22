@@ -1,6 +1,6 @@
 Welcome to the stratux_ahrs wiki!
 
-Here, the correct operation of the app will be explained, as well as details on how to contribute end customize the app for specific uses.
+Here, the correct operation of the app will be explained, as well as details on how to contribute and customize the app for specific uses.
 
 # How to Tell Information is Valid
 ![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/invalid.png "AHRS Invalid")
