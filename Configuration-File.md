@@ -1,4 +1,3 @@
-## Configuration File
 To facilitate easy configuration, all settings are located in the `configuration.js` javascript file, with each overarching setting class listed as a variable. (IE. `system`, `headingTape`, `speedTape`, etc.) We will cover setting details here:
 
 
