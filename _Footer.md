@@ -1,1 +1,1 @@
-_Stratux AHRS Display_
+_Stratux AHRS Display_  ::  _[Stratux Project](https://github.com/cyoung/stratux)_ : _[AHRS License](https://github.com/knicholson32/stratux_ahrs/blob/master/LICENSE)_
