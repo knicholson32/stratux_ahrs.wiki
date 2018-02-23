@@ -2,6 +2,11 @@ Welcome to the stratux_ahrs wiki!
 
 Here, the correct operation of the app will be explained, as well as details on how to contribute and customize the app for specific uses.
 
+## Parts of the Display
+The following image displays some of the parts of the display that may not be inherently obvious.
+
+![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/demo.png "AHRS Invalid")
+
 ## Example Screenshot
 This example image was created using simulated data, and shows all visual features of the device.
 
