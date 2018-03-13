@@ -1,5 +1,7 @@
 To facilitate easy configuration, all settings are located in the `configuration.js` javascript file, with each overarching setting class listed as a variable. (IE. `system`, `headingTape`, `speedTape`, etc.) We will cover setting details here:
 
+![Config Example](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/config_nbg.png)
+
 
 | Class      | Variable           | Description                                                              |
 | -----------|:------------------:| ------------------------------------------------------------------------:|
