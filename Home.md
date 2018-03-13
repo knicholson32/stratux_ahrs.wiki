@@ -60,4 +60,8 @@ If working on a local machine (not the Raspberry pi), set up a local webserver t
 ```unix
 python -m SimpleHTTPServer 8000
 ```
+Alternatively, the included `host.sh` script can be used to run the command above:
+```unix
+./host.sh
+```
 Now visit the page in the browser via `localhost:8000`
