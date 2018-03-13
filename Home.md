@@ -25,7 +25,7 @@ If this issue persists and you believe the data and connection should be good (w
 
 There may be times where only portions of the display are shown to be "invalid". This can signify a failure of one system in particular. For example, if the "GPS GS" and "GPS TRK" tapes are invalid, a GPS issue might be the culprit. In this particular case, check the _GPS Sat Count_ badge to see if the system has any satellites. In the above image, the badge is showing _"-"_, which signifies that there are no valid satellites being used. 
 
-If the device is in Simulation Mode, a tag, as shown below, will appear in the top left corner of the display. _This means that the data shown is not valid._ Disable Simulation Mode before using the AHRS. This can be done by editing `system.simulate` in `configuration.js`, or by tapping the "SIMULATION" Banner.
+If the device is in Simulation Mode, a tag, as shown below, will appear in the top left corner of the display. _This means that the data shown is not valid._ Disable Simulation Mode before using the AHRS. This can be done by editing `system.simulate` in `configuration.js`, or by tapping the `SIMULATING` Banner.
 
 ![alt text](https://github.com/knicholson32/stratux_ahrs/wiki/images/simulate.png "AHRS Simulate")
 
