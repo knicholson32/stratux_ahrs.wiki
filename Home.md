@@ -12,7 +12,7 @@ The following image displays some of the parts of the display that may not be in
 
 ![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/demo.png "AHRS Invalid")
 
-GPS satellite count is displayed in the lower left corner. If the AHRS CPU is above the threshold specified in the configuration (default 60°C), the `TEMP` banner will also be displayed, as shown in the example below:
+GPS satellite count is displayed in the lower left corner. If the AHRS CPU is above the threshold specified in the configuration (default 70°C), the `TEMP` banner will also be displayed, as shown in the example below:
 
 ![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/temp.png "AHRS Temp Banner")
 
