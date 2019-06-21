@@ -60,7 +60,7 @@ The source can be easily switched by clicking the teal Altitude Unit field below
 ## Simulation at Home
 To use simulation data instead of Stratux data (say, for ground testing), the configuration file must be changed:
 `configuration.js:`
-- Set `system.simulate` to true. Note that this is the last variable in the "`simulate`" section.
+- Set `system.simulate` to true.
 If working on a local machine (not the Raspberry pi), set up a local webserver to test the result:
 ```unix
 python -m SimpleHTTPServer 8000
