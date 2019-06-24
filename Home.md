@@ -56,7 +56,7 @@ Altitude and vertical speed can be computed from GPS data, or from pressure data
 
 The source can be easily switched by clicking the teal Altitude Unit field below the altitude tape. The current source will always be displayed in the field ("Baro Altitude", for example).
 
-## Change the Baro Pressure Setting (kollsman window)
+#### Change the Baro Pressure Setting (kollsman window)
 When using pressure altitude data as the altitude source, set the local baro pressure setting as frequently as you would a standard altimeter. Click the menu icon at the bottom left of the AHRS zone, then click "Set Baro". Next, enter the current baro settings and press "ENT" to apply the changes. To revert back to pressure altitude (baro setting of 29.92), Press "Std. Baro" from the menu.
 
 ## Simulation at Home
