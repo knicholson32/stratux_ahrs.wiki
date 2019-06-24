@@ -1,10 +1,8 @@
-# Installation Instructions
-
 Stratus AHRS is a standalone web interface that consists of a single folder. All that is needed to install it onto your [Stratux](http://stratux.me/) enabled Raspberry Pi is to copy the contents of this repository to /var/www, as outlined below.
 
 _If you are unable to connect your Raspberry Pi to the internet, use the instructions below under [Offline Install](#offline-install)._
 
-## Internet Enabled Install (Easier)
+# Internet Enabled Install (Easier)
 
 - Connect the Raspberry pi with Stratux on it to internet via the ethernet jack. Also connect your computer to the stratux wifi network that is created.
 - [Login to the pi using ssh](https://github.com/cyoung/stratux/wiki/SSH-into-Stratux): (Password should be 'raspberry')
@@ -50,7 +48,7 @@ sudo shutdown –h now
 
 **That's it! You're all set up**
 
-## Offline Install
+# Offline Install
 
 _If for some reason, you are unable to connect your Raspberry Pi to an ethernet connection, follow these install instructions instead. You will need to download this repository on a laptop and transfer it to the Raspberry Pi instead_
 
