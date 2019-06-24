@@ -46,16 +46,18 @@ Each of these sources are relatively independent, so understanding which metrics
 Before departing, it's recommended that you calibrate the GYRO at a minimum, to ensure there is no "drift" in flight. In my experience, calibrating on the ground before the run-up is the easiest time. Calibrating the Accelerometer can be done at this time, though it can also be done in the air when a better straight-and-level attitude can be assumed.
 
 #### GYRO - On the ground
-To calibrate the GYRO, click the "Roll XX°" field at the top right of the AHRS zone. A prompt will be displayed to ensure you want to proceed with the calibration. No message is displayed upon completion- simply allow about 3 seconds for the process to complete.
+To calibrate the GYRO, click the menu icon at the bottom left of the AHRS zone, then click "Calibrate Gyro". A prompt will be displayed to ensure you want to proceed with the calibration. No message is displayed upon completion- simply allow about 3 seconds for the process to complete.
 
 #### Accelerometer - On the ground or in flight
-To calibrate the Accelerometer, click the "Pitch XX°" field at the top left of the AHRS zone. A prompt will be displayed to ensure you want to proceed with the calibration. No message is displayed upon completion- simply allow about 3 seconds for the process to complete.
+To calibrate the GYRO, click the menu icon at the bottom left of the AHRS zone, then click "Align AHRS". A prompt will be displayed to ensure you want to proceed with the calibration. No message is displayed upon completion- simply allow about 3 seconds for the process to complete.
 
 ## Change Altitude and Vertical Speed Source
-Altitude and vertical speed can be computed from GPS data, or from pressure altitude data from the IMU's pressure sensor. As a rule of thumb, GPS altitude is closer to actual altitude, but pressure altitude from the IMU is more responsive and produces better vertical speed data. (NOTE: _If you have a pressurized cabin_, or _know your aircraft has a significant separation in cabin pressure vs. outside static pressure_, DO NOT use pressure altitude data. Stick to GPS altitude only.)
+Altitude and vertical speed can be computed from GPS data, or from pressure data from the IMU's pressure sensor. As a rule of thumb, GPS altitude is closer to actual altitude, but pressure altitude from the IMU is more responsive and produces better vertical speed data. (NOTE: _If you have a pressurized cabin_, or _know your aircraft has a significant separation in cabin pressure vs. outside static pressure_, DO NOT use pressure altitude data. Stick to GPS altitude only). Ensure you set the Baro Pressure setting if you are using pressure data.
 
 The source can be easily switched by clicking the teal Altitude Unit field below the altitude tape. The current source will always be displayed in the field ("Baro Altitude", for example).
 
+## Change the Baro Pressure Setting (kollsman window)
+When using pressure altitude data as the altitude source, set the local baro pressure setting as frequently as you would a standard altimeter. Click the menu icon at the bottom left of the AHRS zone, then click "Set Baro". Next, enter the current baro settings and press "ENT" to apply the changes. To revert back to pressure altitude (baro setting of 29.92), Press "Std. Baro" from the menu.
 
 ## Simulation at Home
 To use simulation data instead of Stratux data (say, for ground testing), the configuration file must be changed:
