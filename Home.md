@@ -8,9 +8,10 @@ This example image was created using simulated data, and shows all visual featur
 ![alt text](https://github.com/knicholson32/stratux_ahrs/blob/master/images/demo.png "AHRS Demo")
 
 ## Parts of the Display
-The following image displays some of the parts of the display that may not be inherently obvious.
-
-![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/demo.png "AHRS Invalid")
+The following image shows the location of the major parts of the display:
+![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/demo-03.png "AHRS Elements")
+The following image displays some of the parts of the display that may not be inherently obvious:
+![alt text](https://raw.githubusercontent.com/wiki/knicholson32/stratux_ahrs/images/demo-01.png "AHRS Special Interface Items")
 
 GPS satellite count is displayed in the lower left corner. If the AHRS CPU is above the threshold specified in the configuration (default 70°C), the `TEMP` banner will also be displayed, as shown in the example below:
 
