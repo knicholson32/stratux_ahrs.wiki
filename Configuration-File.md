@@ -1,28 +1,38 @@
 To facilitate easy configuration, all settings are located in the `configuration.js` javascript file, with each overarching setting class listed as a variable. (IE. `system`, `headingTape`, `speedTape`, etc.) We will cover setting details here:
 
-## Modifying Settings on the Pi
-- Connect your computer to the stratux wifi network.
+# Modifying Settings on the Pi
+
+- Connect your computer to the `stratux` wifi network.
 - [Login to the pi using ssh](https://github.com/cyoung/stratux/wiki/SSH-into-Stratux): (Password should be 'raspberry')
+
 ```unix
 ssh 192.168.10.1 -l pi
 ```
+
 - CD to the proper directory:
+
 ```unix
 cd /var/www/ahrs
 ```
-- Modify the `configuration.js` file with _nano_ (or your prefered command-line editor)
+
+- Modify the `configuration.js` file with _nano_ (or your preferred command-line editor)
+
 ```unix
 nano configuration.js
 ```
+
 - Change settings as needed.
 - Save and exit (_nano_) with `^x` (control-x) then `y` then `enter`
 - After editing is complete, exit ssh
+
 ```unix
 exit
 ```
 
-## Settings
+# Settings
+
 ### System
+
 ```JS
 /** ******************************** SYSTEM ******************************** **/
 var system = {
@@ -45,23 +55,25 @@ var system = {
   fmu_url: "ws://raspberrypi.local:8888",
   enable_fmu: false, // Enable FMU support - in development
   cpu_temp_warn: 70, // Temp at which the 'Temp' banner will be displayed (C)
-  allowReload: true, // Allows the app to automatically reload if it detects an issue
+  allow_reload: true, // Allows the app to automatically reload if it detects an issue
   status_url: "http://raspberrypi.local/getStatus",
   push_url: "http://raspberrypi.local",
   simulate: false
 };
 /** ******************************** ****** ******************************** **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| ahrs.updateTimeout | Time (in ms) required for an AHRS source to timeout.                     |
-| fmu.updateTimeout  | Time (in ms) required for an FMU source to timeout.                      |
-| checkActiveTime    | Time (in ms) required for the whole system to reboot if no valid sources.|
-| websocket_url      | URL of the AHRS websocket from stratux. Should remain constant.          |
-| fmu_url            | URL of the fmu websocket from stratux. In development.                   |
-| enable_fmu         | Enable flag for the FMU. In development, recommend that this be false.   |
-| status_url         | URL of the status webpage from stratux. Should remain constant.          |
-| simulate           | Simulation flag. Set to true to enable AHRS simulation mode.             |
+
+|       Variable       | Description                                                                 |
+| :------------------: | :-------------------------------------------------------------------------- |
+| `ahrs.updateTimeout` | Time (in ms) required for an AHRS source to timeout.                        |
+| `fmu.updateTimeout`  | Time (in ms) required for an FMU source to timeout.                         |
+|  `checkActiveTime`   | Time (in ms) required for the whole system to reboot if no valid sources.   |
+|   `websocket_url`    | URL of the AHRS websocket from `stratux`. Should remain constant.           |
+|      `fmu_url`       | URL of the fmu websocket from `stratux`. In development.                    |
+|     `enable_fmu`     | Enable flag for the FMU. In development, recommend that this be false.      |
+|    `allow_reload`    | Allows the system to auto-reload if the data connection to `stratux` fails. |
+|     `status_url`     | URL of the status webpage from `stratux`. Should remain constant.           |
+|      `simulate`      | Simulation flag. Set to true to enable AHRS simulation mode.                |
 
 ### Heading Indicator
 
@@ -76,10 +88,11 @@ var headingTape = {
 };
 /** ******************************* ******* ******************************** **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| range           | Range of degrees continually in view for the heading tape.             |
-| ticks_per_number| Signifies how often a tick is displayed. 10 -> 0°, 10°, 20°,...        |
+
+|      Variable      | Description                                                     |
+| :----------------: | :-------------------------------------------------------------- |
+|      `range`       | Range of degrees continually in view for the heading tape.      |
+| `ticks_per_number` | Signifies how often a tick is displayed. 10 -> 0°, 10°, 20°,... |
 
 ### Speed Indicator
 
@@ -87,10 +100,10 @@ var headingTape = {
 /** ******************************** SPEED ********************************* **/
 var speedTape = {
   // Speed tape on the left of the AHRS
-  lowerSpeed: 0, // Lower displayed speed given in MPH
-  upperSpeed: 200, // Upper displayed speed given in MPH
+  lowerSpeed: 0, // Lower displayed speed given in the selected unit
+  upperSpeed: 200, // Upper displayed speed given in the selected unit
   speeds: [
-    // Speed color band configurations given in MPH
+    // Speed color band configurations given in the selected unit
     {
       color: COLORS.WHITE,
       start: 55,
@@ -112,31 +125,42 @@ var speedTape = {
       end: 200
     }
   ],
-  units: UNITS.KTS // Units for displaying speed
+  units: UNITS.KTS // Units for displaying speed and for speed config.
 };
 /** ******************************** ***** ********************************* **/
 ```
-| Variable           | Description                                                              |
-| :------------------: | :------------------------------------------------------------------------|
-| lowerSpeed  | Speed at the bottom of the speed tape. Usually 0. |
-| upperSpeeds | Speed at the top of the speed tape. |
-| speeds      | Array containing multiple speed bands (colored 'arcs' on a traditional indicator'.|
-| units       | Unit for display. |
+
+|   Variable    | Description                                                                                                              |
+| :-----------: | :----------------------------------------------------------------------------------------------------------------------- |
+| `lowerSpeed`  | Speed at the bottom of the speed tape. Usually `0`.                                                                      |
+| `upperSpeeds` | Speed at the top of the speed tape.                                                                                      |
+|   `speeds`    | Array containing multiple speed bands (colored 'arcs' on a traditional indicator'. See `COLORS` for possible arc colors. |
+|    `units`    | Unit for displaying speed. See `UNITS` for possible units (speed).                                                       |
 
 ### Altimeter
+
 ```JS
 /** ******************************* ALTITUDE ******************************* **/
 var altTape = {
   units: UNITS.FEET, // Units for displaying altitude
-  kollsman: 29.92 // Default kollsman setting for the baro altimeter
+  altimeter_setting_unit: UNITS.INHG, // Units for entering altimeter settings (INHG, HPA or MILLIBAR)
+  default_kollsman_inhg: 29.92, // Default kollsman setting for the baro altimeter (inHg)
+  default_kollsman_millibar_hpa: 1013.2, // Default kollsman setting for the baro altimeter (millibar / hPa)
+  kollsman_memory_seconds: 18000 // Number of seconds the kollsman setting will be remembered (cookie)
 };
 /** ******************************* ******** ******************************* **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| units | Unit for display. |
-| kollsman | Default kollsman (altimeter) setting for the baro altimeter. |
+
+|            Variable             | Description                                                                                  |
+| :-----------------------------: | :------------------------------------------------------------------------------------------- |
+|             `units`             | Unit for displaying altitude. See `UNITS` for possible units (distance).                     |
+|    `altimeter_setting_unit`     | Default unit for the altimeter setting (`UNITS.INHG`, `UNITS.HPA` or `UNITS.MB`).            |
+|     `default_kollsman_inhg`     | Default kollsman (altimeter) setting in inHg.                                                |
+| `default_kollsman_millibar_hpa` | Default kollsman (altimeter) setting in hpa or millibar.                                     |
+|    `killsman_memory_seconds`    | Number of seconds the altimeter setting will be remembered after setting (upon app restart). |
+
 ### V-Speed
+
 ```JS
 /** ******************************** VSPEED ******************************** **/
 var vspeedTape = {
@@ -144,10 +168,13 @@ var vspeedTape = {
 };
 /** ******************************** ****** ******************************** **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| units | Unit for display. |
+
+| Variable | Description                                                                 |
+| :------: | :-------------------------------------------------------------------------- |
+| `units`  | Unit for displaying vertical speed. See `UNITS` for possible units (speed). |
+
 ### AHRS Tape
+
 ```JS
 /** ********************************* AHRS ********************************* **/
 var ahrsTape = {
@@ -160,24 +187,32 @@ var ahrsTape = {
 };
 /** ********************************* AHRS ********************************* **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| limits | Unit for display. |
-| degrees_in_view | Total AHRS degree range (pitch). |
-| chevrons | Number of chevrons shown passed the degree limit. |
-| chevron_space | Space given to each chevron (style change). |
+
+|     Variable      | Description                                               |
+| :---------------: | :-------------------------------------------------------- |
+|     `limits`      | Total degree range for pitch. Chevrons past these values. |
+| `degrees_in_view` | Total degrees in continuous view.                         |
+|    `chevrons`     | Number of chevrons shown passed the degree limit.         |
+|  `chevron_space`  | Space given to each chevron (style change).               |
+
 ### Slip-Skid
+
 ```JS
 /** ****************************** SLIP SKID ******************************* **/
 var slipSkid = {
-  multiplier: 6  // Arbitrary scale for tuning slip-skid movement
+  multiplier: 6,  // Arbitrary scale for tuning slip-skid movement
+  display: true
 };
 /** ****************************** SLIP SKID ******************************* **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| multiplier | Arbitrary scale for tuning slip-skid movement. Modify if you notice incorrect indication scale. |
+
+|   Variable   | Description                                                                                    |
+| :----------: | :--------------------------------------------------------------------------------------------- |
+| `multiplier` | Unitless scale for tuning slip-skid movement. Modify if you notice incorrect indication scale. |
+|  `display`   | Whether or not to display the slip-skid indicator.                                             |
+
 ### Turn Coordinator
+
 ```JS
 /** *************************** TURN COORDINATOR *************************** **/
 var turnCoordinator = {
@@ -185,10 +220,13 @@ var turnCoordinator = {
 };
 /** *************************** TURN COORDINATOR *************************** **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| display | Whether or not to display the turn coordinator. |
+
+| Variable  | Description                                     |
+| :-------: | :---------------------------------------------- |
+| `display` | Whether or not to display the turn coordinator. |
+
 ### G-Meter
+
 ```JS
 /** ******************************** G-Meter ******************************* **/
 var gMeter = {
@@ -196,10 +234,13 @@ var gMeter = {
 };
 /** ******************************** ******* ******************************* **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| display | Whether or not to display the g-meter. |
+
+| Variable  | Description                            |
+| :-------: | :------------------------------------- |
+| `display` | Whether or not to display the g-meter. |
+
 ### Satellite Count
+
 ```JS
 /** ****************************** Sat Count ******************************* **/
 var satCount = {
@@ -207,6 +248,36 @@ var satCount = {
 };
 /** ****************************** ********* ******************************* **/
 ```
-| Variable           | Description                                                              |
-|:------------------:| :------------------------------------------------------------------------|
-| display | Whether or not to display the satellite counter. |
+
+| Variable  | Description                                      |
+| :-------: | :----------------------------------------------- |
+| `display` | Whether or not to display the satellite counter. |
+
+# Constants
+
+### `UNITS`
+
+|           Variable           | Name                | Unit Type | Unit System |
+| :--------------------------: | :------------------ | :-------: | :---------: |
+|         `UNITS.KTS`          | Knots               |   Speed   |     US      |
+|         `UNITS.MPH`          | Miles per Hour      |   Speed   |     US      |
+|         `UNITS.FPS`          | Feet per Second     |   Speed   |     US      |
+|         `UNITS.FPM`          | Feet per Minute     |   Speed   |     US      |
+|         `UNITS.KPH`          | Kilometers per Hour |   Speed   |     SI      |
+|         `UNITS.MPS`          | Meters per Second   |   Speed   |     SI      |
+|         `UNITS.MPM`          | Meters per Minute   |   Speed   |     SI      |
+|         `UNITS.FEET`         | Feet                | Distance  |     US      |
+|        `UNITS.MILES`         | Miles               | Distance  |     US      |
+|    `UNITS.NAUTICLE_MILES`    | Nautical Miles      | Distance  |     US      |
+|  `UNITS.METERS`, `UNITS.M`   | Meters              | Distance  |     SI      |
+|         `UNITS.INHG`         | Inches of Mercury   | Pressure  |     US      |
+| `UNITS.MILLIBAR`, `UNITS.MB` | Millibar            | Pressure  |     SI      |
+|         `UNITS.HPA`          | Hectopascal         | Pressure  |     SI      |
+
+### `COLORS`
+
+|    Variable     | Color  |
+| :-------------: | :----: |
+|  `COLORS.RED`   |  Red   |
+| `COLORS.GREEN`  | Green  |
+| `COLORS.YELLOW` | Yellow |
