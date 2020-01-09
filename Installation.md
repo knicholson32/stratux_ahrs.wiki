@@ -27,7 +27,7 @@ cd /var/www/
 - Clone this repository:
 
 ```unix
-git clone https://github.com/knicholson32/stratux_ahrs.git ahrs
+sudo git clone https://github.com/knicholson32/stratux_ahrs.git ahrs
 ```
 
 _If you get a warning about server verification failure, check the time setting:_
@@ -45,7 +45,7 @@ sudo date -s "Jun 24 2018 13:20:12" # <Replace with the new date/time (to the se
 _Alternatively, if setting the time does not work, clone using this command to disable SSL verification (**as a last resort!**):_
 
 ```unix
-git -c http.sslVerify=false clone https://github.com/knicholson32/stratux_ahrs.git ahrs
+sudo git -c http.sslVerify=false clone https://github.com/knicholson32/stratux_ahrs.git ahrs
 ```
 
 - Check that the files have been added to the ahrs folder:
